@@ -99,54 +99,23 @@ ngspice -b q4a_cin_to_s7_simd_m0.cir
 
 **Prerequisites:** `magic` (tested on `Magic 8.3.684`) with the technology file in `models/SCN6M_DEEP.09.tech27`.
 
-#### Viewing Part 1 Layouts
-
-Run from `part-1/magic/` and add the cell/module/top search paths before loading a layout:
+#### Opening Part 1 Layouts
 
 ```bash
 cd "part-1/magic"
-magic -T ../../models/SCN6M_DEEP.09.tech27
+magic -T ../../models/SCN6M_DEEP.09.tech27 top/top_cla4_reg.mag
+# Or open the combinational core (or any layout under modules/ or cells/):
+magic -T ../../models/SCN6M_DEEP.09.tech27 top/cla_dual_fast_b.mag
 ```
 
-Inside the Magic console:
-
-```tcl
-addpath cells
-addpath modules
-addpath top
-load top_cla4_reg       ;# or cla_dual_fast_b for the combinational core
-select top cell
-box select
-expand
-view
-drc check
-drc catchup
-drc list count total
-```
-
-#### Viewing Part 2 Layouts
-
-Part 2 top layouts instantiate `cla_dual_fast_b` from `part-1/magic/top/`. Run from `part-2/magic/` and include Part 1 search paths:
+#### Opening Part 2 Layouts
 
 ```bash
 cd "part-2/magic"
-magic -T ../../models/SCN6M_DEEP.09.tech27
-```
-
-Inside the Magic console:
-
-```tcl
-addpath ../../part-1/magic/cells
-addpath ../../part-1/magic/modules
-addpath ../../part-1/magic/top
-load simd_cla8          ;# or baseline_cla8, or simd_carry_gate
-select top cell
-box select
-expand
-view
-drc check
-drc catchup
-drc list count total
+magic -T ../../models/SCN6M_DEEP.09.tech27 simd_cla8.mag
+# Or open the direct 8-bit baseline or carry gate:
+magic -T ../../models/SCN6M_DEEP.09.tech27 baseline_cla8.mag
+magic -T ../../models/SCN6M_DEEP.09.tech27 simd_carry_gate.mag
 ```
 
 ---
